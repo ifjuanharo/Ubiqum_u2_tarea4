@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TGIF - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <header class="border-bottom">
+        <div class="container py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="d-inline-block">
+                    <img src="logo.png" alt="TGIF Logo" height="70">
+                </a>
+                <a href="mailto:info@tgif.net" class="text-decoration-none">
+                    <i class="bi bi-envelope"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">TGIF</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="members.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Members</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="members.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="members.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="attendance.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Attendance</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="attendance.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="attendance.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="loyalty.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Loyalty</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="loyalty.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="loyalty.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h1 class="display-5 fw-bold">Transparency in Government in Fact</h1>
+                <p class="lead mt-4">
+                    TGIF provides information about the people who represent citizens in the United States Congress.
+                </p>
+                <p>
+                    Use this site to explore members of the Senate and the House of Representatives,
+                    including their party, state, time in office, and voting information.
+                </p>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="logo.png" class="img-fluid home-logo" alt="TGIF Logo">
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">© 2026 TGIF | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { setActiveNavigation } from './Scripts/html.js';
+        setActiveNavigation();
+    </script>
+</body>
+</html>
