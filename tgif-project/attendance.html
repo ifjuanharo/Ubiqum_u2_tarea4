@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TGIF - Attendance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        .attendance-section {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+        }
+
+        .attendance-section + .attendance-section {
+            margin-top: 1.5rem;
+        }
+
+        .attendance-section h2 {
+            color: #111827;
+            font-weight: 700;
+        }
+
+        .attendance-mode-row {
+            margin-bottom: .75rem;
+        }
+
+        .attendance-table {
+            margin-bottom: 0;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .attendance-table th:nth-child(1),
+        .attendance-table td:nth-child(1) { width: 35%; }
+
+        .attendance-table th:nth-child(2),
+        .attendance-table td:nth-child(2) { width: 15%; }
+
+        .attendance-table th:nth-child(3),
+        .attendance-table td:nth-child(3) { width: 30%; }
+
+        .attendance-table th:nth-child(4),
+        .attendance-table td:nth-child(4) { width: 20%; }
+
+        .attendance-table thead th {
+            background: #212529;
+            color: #fff;
+            white-space: nowrap;
+            border-color: #212529;
+        }
+
+        .attendance-table tbody td {
+            vertical-align: middle;
+        }
+
+        .attendance-table tbody tr:last-child td {
+            border-bottom-width: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .attendance-section {
+                padding: 1rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <header class="border-bottom">
+        <div class="container py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="d-inline-block"><img src="logo.png" alt="TGIF Logo" height="70"></a>
+                <a href="mailto:info@tgif.net" class="text-decoration-none"><i class="bi bi-envelope"></i> Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">TGIF</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="members.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Members</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="members.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="members.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="attendance.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Attendance</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="attendance.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="attendance.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="loyalty.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Loyalty</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="loyalty.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="loyalty.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <section class="mb-5">
+            <div id="senate-intro">
+                <h1>Attendance</h1>
+                <h2 class="h3">Senate</h2>
+                <p>Attendance statistics show how frequently members participated in votes during the 117th Congress. The tables below summarize attendance by party and identify members with the highest and lowest attendance.</p>
+            </div>
+            <div id="house-intro" class="d-none">
+                <h1>Attendance</h1>
+                <h2 class="h3">House of Representatives</h2>
+                <p>Attendance statistics show how frequently Representatives participated in votes during the 117th Congress. The tables below summarize attendance by party and identify members with the highest and lowest attendance.</p>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 id="attendance-summary-title" class="h3 mb-3">Senate at a Glance</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Party</th>
+                            <th>Number of Reps</th>
+                            <th>% Votes with Party</th>
+                            <th>% Average Missed Votes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="count-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="attendance-section">
+            <h2 class="h3 mb-2">Least Engaged</h2>
+            <div class="attendance-mode-row">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input attendance-mode" type="radio" name="least-engaged-mode" id="least-bottom" value="initial" checked>
+                    <label class="form-check-label" for="least-bottom">Bottom 10% Attendance</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input attendance-mode" type="radio" name="least-engaged-mode" id="least-full" value="full">
+                    <label class="form-check-label" for="least-full">Full Attendance</label>
+                </div>
+            </div>
+            <h3 id="least-engaged-title" class="h4 mb-3">Least Engaged (Bottom 10% Attendance)</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Party</th>
+                            <th>Number of Missed Votes</th>
+                            <th>% Missed</th>
+                        </tr>
+                    </thead>
+                    <tbody id="least-engaged-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="attendance-section">
+            <h2 class="h3 mb-2">Most Engaged</h2>
+            <div class="attendance-mode-row">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input attendance-mode" type="radio" name="most-engaged-mode" id="most-bottom" value="initial" checked>
+                    <label class="form-check-label" for="most-bottom">Top 10% Attendance</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input attendance-mode" type="radio" name="most-engaged-mode" id="most-full" value="full">
+                    <label class="form-check-label" for="most-full">Full Attendance</label>
+                </div>
+            </div>
+            <h3 id="most-engaged-title" class="h4 mb-3">Most Engaged (Top 10% Attendance)</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Party</th>
+                            <th>Number of Missed Votes</th>
+                            <th>% Missed</th>
+                        </tr>
+                    </thead>
+                    <tbody id="most-engaged-rows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5"><div class="container"><p class="mb-0">© 2026 TGIF | All Rights Reserved</p></div></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { fetchJson, getChamber, makeCountRows, makeMemberStatRows, setActiveNavigation } from './Scripts/html.js';
+        import { calculateStatistics } from './Scripts/statistics.js';
+        import { getAttendanceLists } from './Scripts/attendance.js';
+
+        const chamber = getChamber();
+        const introSenate = document.querySelector('#senate-intro');
+        const introHouse = document.querySelector('#house-intro');
+        const title = document.querySelector('#attendance-summary-title');
+
+        if (chamber === 'house') {
+            introSenate.classList.add('d-none');
+            introHouse.classList.remove('d-none');
+            title.textContent = 'House at a Glance';
+        }
+
+        Promise.all([
+            fetchJson('./src/senate.json'),
+            fetchJson('./src/pro-congress-117-house.json')
+        ]).then(([senate, house]) => {
+            const data = calculateStatistics({ senate, house });
+            const chamberData = data[chamber];
+            const members = chamberData.results?.[0]?.members || [];
+            const lists = getAttendanceLists(members);
+
+            document.querySelector('#count-rows').innerHTML = makeCountRows(chamberData.statistics);
+
+            const renderLeast = () => {
+                const mode = document.querySelector('input[name="least-engaged-mode"]:checked').value;
+                document.querySelector('#least-engaged-rows').innerHTML = makeMemberStatRows(lists.leastEngaged[mode], true);
+                document.querySelector('#least-engaged-title').textContent = mode === 'full'
+                    ? 'Least Engaged (Full Attendance)'
+                    : 'Least Engaged (Bottom 10% Attendance)';
+            };
+            const renderMost = () => {
+                const mode = document.querySelector('input[name="most-engaged-mode"]:checked').value;
+                document.querySelector('#most-engaged-rows').innerHTML = makeMemberStatRows(lists.mostEngaged[mode], true);
+                document.querySelector('#most-engaged-title').textContent = mode === 'full'
+                    ? 'Most Engaged (Full Attendance)'
+                    : 'Most Engaged (Top 10% Attendance)';
+            };
+
+            document.querySelectorAll('input[name="least-engaged-mode"]').forEach(input => input.addEventListener('change', renderLeast));
+            document.querySelectorAll('input[name="most-engaged-mode"]').forEach(input => input.addEventListener('change', renderMost));
+            renderLeast();
+            renderMost();
+        }).catch(error => {
+            console.error(error);
+            document.querySelector('#count-rows').innerHTML = '<tr><td colspan="4" class="text-danger">Unable to load statistics.</td></tr>';
+        });
+
+        setActiveNavigation();
+    </script>
+</body>
+</html>

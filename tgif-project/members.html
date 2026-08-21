@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TGIF - Members</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <header class="border-bottom">
+        <div class="container py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="d-inline-block">
+                    <img src="logo.png" alt="TGIF Logo" height="70">
+                </a>
+                <a href="mailto:info@tgif.net" class="text-decoration-none">
+                    <i class="bi bi-envelope"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">TGIF</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="members.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Members</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="members.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="members.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="attendance.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Attendance</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="attendance.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="attendance.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="loyalty.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Loyalty</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="loyalty.html?chamber=senate">Senate</a></li>
+                            <li><a class="dropdown-item" href="loyalty.html?chamber=house">House</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <section id="senate-intro" class="mb-5">
+            <h1 class="display-5 fw-bold">Senate</h1>
+            <p class="lead">The Senate is the upper chamber of the United States Congress.</p>
+            <p>
+                The Senate has 100 members, with two senators representing each state. Senators serve six-year terms
+                and participate in the legislative process, confirmation of presidential appointments, treaty ratification,
+                and oversight of the federal government.
+            </p>
+        </section>
+
+        <section id="house-intro" class="mb-5 d-none">
+            <h1 class="display-5 fw-bold">House of Representatives</h1>
+            <p class="lead">The House of Representatives is the lower chamber of the United States Congress.</p>
+            <p>
+                The House is made up of Representatives elected from congressional districts across the United States.
+                Members serve two-year terms and participate in the legislative process, including legislation,
+                oversight, and representation of their constituents.
+            </p>
+        </section>
+
+        <section class="mb-5">
+            <div class="mb-4">
+                <label class="form-label fw-bold">Filter by party:</label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input party-filter" type="checkbox" value="D" id="democrat" checked>
+                    <label class="form-check-label" for="democrat">Democrat</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input party-filter" type="checkbox" value="R" id="republican" checked>
+                    <label class="form-check-label" for="republican">Republican</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input party-filter" type="checkbox" value="ID" id="independent" checked>
+                    <label class="form-check-label" for="independent">Independent</label>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="state-filter" class="form-label fw-bold">Filter by state:</label>
+                <select id="state-filter" class="form-select">
+                    <option value="">Select a State</option>
+                </select>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="members-table-title" class="mb-3">Senate Members</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th id="member-heading">Senator</th>
+                            <th>Party</th>
+                            <th>State</th>
+                            <th>Years in Office</th>
+                            <th>Votes with Party</th>
+                        </tr>
+                    </thead>
+                    <tbody id="members-data"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">© 2026 TGIF | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import {
+            fetchJson,
+            makeMemberRows,
+            makeStatesMenu,
+            getChamber,
+            setActiveNavigation
+        } from './Scripts/html.js';
+
+        const chamber = getChamber();
+        const dataUrl = chamber === 'house'
+            ? './src/pro-congress-117-house.json'
+            : './src/senate.json';
+
+        const senateIntro = document.querySelector('#senate-intro');
+        const houseIntro = document.querySelector('#house-intro');
+        const tableTitle = document.querySelector('#members-table-title');
+        const memberHeading = document.querySelector('#member-heading');
+
+        if (chamber === 'house') {
+            senateIntro.classList.add('d-none');
+            houseIntro.classList.remove('d-none');
+            tableTitle.textContent = 'House Members';
+            memberHeading.textContent = 'Representative';
+        } else {
+            senateIntro.classList.remove('d-none');
+            houseIntro.classList.add('d-none');
+            tableTitle.textContent = 'Senate Members';
+            memberHeading.textContent = 'Senator';
+        }
+
+        const tableBody = document.querySelector('#members-data');
+        const checkboxes = document.querySelectorAll('.party-filter');
+        const stateSelect = document.querySelector('#state-filter');
+        stateSelect.innerHTML = makeStatesMenu();
+
+        function getSelectedParties() {
+            return Array.from(checkboxes)
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.value);
+        }
+
+        function updateTable(data) {
+            tableBody.innerHTML = makeMemberRows(
+                data,
+                getSelectedParties(),
+                stateSelect.value,
+                chamber
+            );
+        }
+
+        fetchJson(dataUrl)
+            .then(data => {
+                updateTable(data);
+                checkboxes.forEach(checkbox => checkbox.addEventListener('change', () => updateTable(data)));
+                stateSelect.addEventListener('change', () => updateTable(data));
+            })
+            .catch(error => {
+                console.error(error);
+                tableBody.innerHTML = '<tr><td colspan="5" class="text-danger">Unable to load member data.</td></tr>';
+            });
+
+        setActiveNavigation();
+    </script>
+</body>
+</html>

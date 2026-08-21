@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TGIF - Loyalty</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<style>
+        .loyalty-table thead th {
+            background-color: #000 !important;
+            color: #fff !important;
+            border-color: #000 !important;
+        }
+</style>
+</head>
+<body>
+    <header class="border-bottom">
+        <div class="container py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="index.html" class="d-inline-block"><img src="logo.png" alt="TGIF Logo" height="70"></a>
+                <a href="mailto:info@tgif.net" class="text-decoration-none"><i class="bi bi-envelope"></i> Contact Us</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">TGIF</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="members.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Members</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="members.html?chamber=senate">Senate</a></li><li><a class="dropdown-item" href="members.html?chamber=house">House</a></li></ul></li>
+                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="attendance.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Attendance</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="attendance.html?chamber=senate">Senate</a></li><li><a class="dropdown-item" href="attendance.html?chamber=house">House</a></li></ul></li>
+                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="loyalty.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Loyalty</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="loyalty.html?chamber=senate">Senate</a></li><li><a class="dropdown-item" href="loyalty.html?chamber=house">House</a></li></ul></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <section class="mb-5">
+            <div id="senate-intro">
+                <h1>Loyalty</h1>
+                <h2 class="h3">Senate</h2>
+                <p>Loyalty statistics show how often members voted with their party during the 117th Congress. The tables below summarize party loyalty and identify members with the highest and lowest percentages of votes with their party.</p>
+            </div>
+            <div id="house-intro" class="d-none">
+                <h1>Loyalty</h1>
+                <h2 class="h3">House of Representatives</h2>
+                <p>Loyalty statistics show how often Representatives voted with their party during the 117th Congress. The tables below summarize party loyalty and identify members with the highest and lowest percentages of votes with their party.</p>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 id="loyalty-summary-title" class="h3 mb-3">Senate at a Glance</h2>
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark"><tr><th>Party</th><th>Number of Reps</th><th>% Votes with Party</th><th>% Average Missed Votes</th></tr></thead>
+                    <tbody id="count-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="loyalty-section">
+            <h2 class="h3 mb-2">Least Loyal</h2>
+            <div class="loyalty-mode-row">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input loyalty-mode" type="radio" name="least-loyal-mode" id="least-loyal-bottom" value="initial" checked>
+                    <label class="form-check-label" for="least-loyal-bottom">Bottom 10% Loyal</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input loyalty-mode" type="radio" name="least-loyal-mode" id="least-loyal-full" value="full">
+                    <label class="form-check-label" for="least-loyal-full">Full Loyalty</label>
+                </div>
+            </div>
+            <h3 id="least-loyal-title" class="h4 mb-3">Least Loyal (Bottom 10% of Party)</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered loyalty-table">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Party</th>
+                            <th>Number Party Votes</th>
+                            <th>% Party Votes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="least-loyal-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="loyalty-section">
+            <h2 class="h3 mb-2">Most Loyal</h2>
+            <div class="loyalty-mode-row">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input loyalty-mode" type="radio" name="most-loyal-mode" id="most-loyal-top" value="initial" checked>
+                    <label class="form-check-label" for="most-loyal-top">Top 10% Loyal</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input loyalty-mode" type="radio" name="most-loyal-mode" id="most-loyal-full" value="full">
+                    <label class="form-check-label" for="most-loyal-full">Full Loyalty</label>
+                </div>
+            </div>
+            <h3 id="most-loyal-title" class="h4 mb-3">Most Loyal (Top 10% of Party)</h3>
+            <div class="table-responsive">
+                <table class="table table-bordered loyalty-table">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Party</th>
+                            <th>Number Party Votes</th>
+                            <th>% Party Votes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="most-loyal-rows"></tbody>
+                </table>
+            </div>
+        </section>        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5"><div class="container"><p class="mb-0">© 2026 TGIF | All Rights Reserved</p></div></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { fetchJson, getChamber, makeCountRows, makeLoyaltyRows, setActiveNavigation } from './Scripts/html.js';
+        import { calculateStatistics } from './Scripts/statistics.js';
+        import { getLoyaltyLists } from './Scripts/loyalty.js';
+
+        const chamber = getChamber();
+        if (chamber === 'house') {
+            document.querySelector('#senate-intro').classList.add('d-none');
+            document.querySelector('#house-intro').classList.remove('d-none');
+            document.querySelector('#loyalty-summary-title').textContent = 'House at a Glance';
+        }
+
+        Promise.all([
+            fetchJson('./src/senate.json'),
+            fetchJson('./src/pro-congress-117-house.json')
+        ]).then(([senate, house]) => {
+            const data = calculateStatistics({ senate, house });
+            const chamberData = data[chamber];
+            const members = chamberData.results?.[0]?.members || [];
+            const lists = getLoyaltyLists(members);
+
+            document.querySelector('#count-rows').innerHTML = makeCountRows(chamberData.statistics);
+
+            const renderLeast = () => {
+                const mode = document.querySelector('input[name="least-loyal-mode"]:checked').value;
+                document.querySelector('#least-loyal-rows').innerHTML = makeLoyaltyRows(lists.leastLoyal[mode]);
+                document.querySelector('#least-loyal-title').textContent =
+                    mode === 'full' ? 'Least Loyal (Full Loyalty)' : 'Least Loyal (Bottom 10% of Party)';
+            };
+
+            const renderMost = () => {
+                const mode = document.querySelector('input[name="most-loyal-mode"]:checked').value;
+                document.querySelector('#most-loyal-rows').innerHTML = makeLoyaltyRows(lists.mostLoyal[mode]);
+                document.querySelector('#most-loyal-title').textContent =
+                    mode === 'full' ? 'Most Loyal (Full Loyalty)' : 'Most Loyal (Top 10% of Party)';
+            };
+
+            document.querySelectorAll('input[name="least-loyal-mode"]').forEach(input => input.addEventListener('change', renderLeast));
+            document.querySelectorAll('input[name="most-loyal-mode"]').forEach(input => input.addEventListener('change', renderMost));
+            renderLeast();
+            renderMost();
+        }).catch(error => {
+            console.error(error);
+            document.querySelector('#count-rows').innerHTML = '<tr><td colspan="4" class="text-danger">Unable to load statistics.</td></tr>';
+        });
+
+        setActiveNavigation();
+    </script>
+</body>
+</html>
